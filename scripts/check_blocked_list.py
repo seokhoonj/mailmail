@@ -34,10 +34,18 @@ _EXTENSION = r"\.(?=[a-z0-9_]*[a-z])[a-z0-9_]{1,12}"
 _RUN = re.compile(rf"(?:{_EXTENSION},\s*){{2,}}{_EXTENSION}")
 _ONE = re.compile(_EXTENSION)
 
+# Stripping tags leaves the bodies of `<style>` and `<script>` behind as text, and
+# a CSS selector list (`.gb_3e,.gb_4e,.gb_5e{display:none}`) is a run of dotted
+# names like any other. Those blocks go first, contents and all.
+_NON_PROSE = re.compile(
+    r"<(style|script)\b[^>]*>.*?</\1\s*>", re.DOTALL | re.IGNORECASE
+)
+
 
 def published_extensions(html: str) -> set[str]:
     """Every extension named in the page's blocked-types run."""
-    text = re.sub(r"<[^>]+>", " ", html)
+    text = _NON_PROSE.sub(" ", html)
+    text = re.sub(r"<[^>]+>", " ", text)
     found: set[str] = set()
     for run in _RUN.findall(text):
         found.update(_ONE.findall(run))
