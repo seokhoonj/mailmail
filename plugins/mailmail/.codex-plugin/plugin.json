@@ -1,6 +1,6 @@
 {
   "name": "mailmail",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Send a result, report, or file from a conversation as email, powered by the mailmail package",
   "author": { "name": "seokhoonj", "url": "https://github.com/seokhoonj" },
   "homepage": "https://github.com/seokhoonj/mailmail",
