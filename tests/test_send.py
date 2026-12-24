@@ -12,6 +12,7 @@ person. `to` is required now, so nothing is ever addressed on anyone's behalf.
 
 import io
 import tarfile
+from typing import Any
 
 import pytest
 
@@ -43,7 +44,7 @@ ADDRESS_BOOK = {
 
 
 def _make_config(**overrides):
-    fields = {
+    fields: dict[str, Any] = {
         "default_account": "naver",
         "account_by_handle": {"naver": ACCOUNT},
         "address_book":    ADDRESS_BOOK,

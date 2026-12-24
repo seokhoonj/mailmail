@@ -8,6 +8,7 @@ would be handed, deterministically and offline.
 import smtplib
 import ssl
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -52,7 +53,11 @@ TINY_LIMIT_ACCOUNT = SmtpAccount(
 
 
 def _make_message(**overrides):
-    fields = {"subject": "Weekly report", "body": "FYI", "to": "lead@example.com"}
+    fields: dict[str, Any] = {
+        "subject": "Weekly report",
+        "body": "FYI",
+        "to": "lead@example.com",
+    }
     return Message.compose(**(fields | overrides))
 
 

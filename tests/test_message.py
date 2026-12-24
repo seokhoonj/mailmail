@@ -1,6 +1,7 @@
 """The MIME a message assembles into -- headers, parts, and what stays hidden."""
 
 import contextlib
+from typing import Any
 
 import pytest
 
@@ -12,7 +13,7 @@ SENDER = "sender@example.com"
 
 
 def _make_message(**overrides):
-    fields = {
+    fields: dict[str, Any] = {
         "subject": "Weekly report",
         "body":    "Please see attached.",
         "to":      "lead@example.com",

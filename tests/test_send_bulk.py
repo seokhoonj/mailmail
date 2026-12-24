@@ -7,6 +7,7 @@ does not sink the rest of the batch.
 """
 
 import smtplib
+from typing import Any
 
 import pytest
 
@@ -42,7 +43,7 @@ def _password_on_file(fake_smtp):
 
 
 def _make_config(**overrides):
-    fields = {
+    fields: dict[str, Any] = {
         "default_account": "naver",
         "account_by_handle": {"naver": ACCOUNT},
         "address_book":    ADDRESS_BOOK,
